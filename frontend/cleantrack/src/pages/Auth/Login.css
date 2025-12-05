@@ -1,0 +1,250 @@
+/* =========================
+   GLOBAL STYLES
+========================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* =========================
+   MODAL OVERLAY
+========================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #c1d5ef, #c2edd5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 1rem;
+  overflow-y: auto;
+  transition: all 0.4s ease-in-out;
+}
+
+/* =========================
+   LOGIN / SIGNUP CARD
+========================= */
+.login-card {
+  background: #ffffff;
+  width: 360px;
+  max-width: 95%;
+  border-radius: 18px;
+  padding: 2.3rem 1.8rem;
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.15);
+  position: relative;
+  text-align: center;
+  transition: all 0.3s ease;
+  animation: fadeIn 0.35s ease-in-out;
+}
+
+/* =========================
+   CLOSE BUTTON
+========================= */
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #999;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.close-btn:hover {
+  color: #333;
+}
+
+/* =========================
+   TITLE
+========================= */
+.modal-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a3d6d;
+  margin-bottom: 1.5rem;
+}
+
+/* =========================
+   ROLE TABS
+========================= */
+.role-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-bottom: 1.8rem;
+  flex-wrap: wrap;
+}
+
+.role-tabs button {
+  flex: 1;
+  min-width: 100px;
+  padding: 0.5rem 0.9rem;
+  border: 2px solid #0080b5;
+  border-radius: 10px;
+  background: white;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: #0080b5;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.role-tabs button.active {
+  background: linear-gradient(135deg, #007bff, #2ac1a2);
+  color: #fff;
+  border-color: #007bff;
+  box-shadow: 0 4px 10px rgba(0, 123, 255, 0.25);
+}
+
+.role-tabs button:hover {
+  background: linear-gradient(135deg, #007bff, #2ac1a2);
+  color: #fff;
+}
+
+/* =========================
+   FORM ELEMENTS
+========================= */
+label {
+  display: block;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.3rem;
+}
+
+input {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: 1.5px solid #d0d0d0;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 1rem;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+/* =========================
+   PRIMARY BUTTON
+========================= */
+.primarys-btn {
+  width: 80%;
+  background: linear-gradient(135deg, #c1d5ef, #c2edd5); /* your new gradient */
+  color: #004d40; /* text color for better contrast */
+  border: none;
+  padding: 0.55rem; /* smaller height */
+  border-radius: 8px;
+  font-size: 13px; /* smaller font */
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 0.5rem;
+}
+
+.primarys-btn:hover {
+  background: linear-gradient(135deg, #b3cde8, #b8e8d0);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2);
+}
+
+
+/* =========================
+   SWITCH LINK (SIGN IN / UP)
+========================= */
+.switch-links {
+  margin-top: 1rem;
+  font-size: 13px;
+  color: #555;
+}
+
+.switch-links span {
+  color: #007bff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.switch-links span:hover {
+  text-decoration: underline;
+  color: #0056b3;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+/* --- Tablets --- */
+@media (max-width: 768px) {
+  .login-card {
+    width: 85%;
+    padding: 2rem 1.5rem;
+  }
+  .modal-title {
+    font-size: 20px;
+  }
+  .primarys-btn {
+    font-size: 13.5px;
+    padding: 0.65rem;
+  }
+}
+
+/* --- Mobile --- */
+@media (max-width: 480px) {
+  .login-card {
+    width: 95%;
+    padding: 1.6rem 1.2rem;
+    border-radius: 14px;
+  }
+  .modal-title {
+    font-size: 18px;
+  }
+  .role-tabs {
+    gap: 0.5rem;
+  }
+  .role-tabs button {
+    font-size: 12.5px;
+    padding: 0.45rem 0.7rem;
+  }
+  input {
+    font-size: 13px;
+    padding: 0.55rem 0.8rem;
+  }
+  .primarys-btn {
+    font-size: 13px;
+    padding: 0.6rem;
+  }
+  .switch-link {
+    font-size: 12px;
+  }
+}
+
+/* --- Large Screens --- */
+@media (min-width: 1200px) {
+  .login-card {
+    width: 420px;
+  }
+}

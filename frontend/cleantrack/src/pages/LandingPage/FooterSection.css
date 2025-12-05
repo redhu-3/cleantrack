@@ -1,0 +1,109 @@
+footer {
+  padding: 50px 20px;
+  background: #222;
+  color: #ddd;
+  text-align: center;
+  border-top: 4px solid #00c851; /* accent line for contrast */
+}
+
+footer h3 {
+  margin-bottom: 1rem;
+  color: #fff;
+  font-size: 1.6rem;
+  letter-spacing: 0.5px;
+}
+
+.tips-carousel {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto 20px;
+  max-width: 500px;
+}
+
+.tips-carousel li {
+  margin: 10px 0;
+  font-size: 1rem;
+  animation: fadeTip 12s infinite;
+}
+
+@keyframes fadeTip {
+  0% { opacity: 0; transform: translateY(10px); }
+  10% { opacity: 1; transform: translateY(0); }
+  90% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+
+footer p {
+  font-size: 0.9rem;
+  margin-top: 15px;
+  color: #aaa;
+  line-height: 1.5;
+}
+
+footer .copyright {
+  margin-top: 20px;
+  font-size: 0.85rem;
+  color: #888;
+}
+
+/* =======================================
+   RESPONSIVE DESIGN
+======================================= */
+
+/* Medium devices (tablets) */
+@media (max-width: 1024px) {
+  footer {
+    padding: 40px 15px;
+  }
+
+  footer h3 {
+    font-size: 1.4rem;
+  }
+
+  .tips-carousel li {
+    font-size: 0.95rem;
+  }
+}
+
+/* Tablets and large phones */
+@media (max-width: 768px) {
+  footer {
+    padding: 35px 10px;
+  }
+
+  footer h3 {
+    font-size: 1.3rem;
+  }
+
+  .tips-carousel {
+    max-width: 90%;
+  }
+
+  .tips-carousel li {
+    font-size: 0.95rem;
+    margin: 8px 0;
+  }
+
+  footer p {
+    font-size: 0.85rem;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  footer {
+    padding: 30px 10px;
+  }
+
+  footer h3 {
+    font-size: 1.2rem;
+  }
+
+  .tips-carousel li {
+    font-size: 0.9rem;
+  }
+
+  footer p {
+    font-size: 0.8rem;
+  }
+}

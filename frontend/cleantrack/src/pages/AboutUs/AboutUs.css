@@ -1,0 +1,176 @@
+/* AboutUs.css - scoped to CleanTrack About page (prefix: ct-) */
+:root {
+  --ct-accent: #007bff;
+  --ct-dark: #2c3a44;
+  --ct-muted: #6b7280;
+  --ct-bg: #ffffff;
+  --ct-radius: 8px;
+}
+
+/* Utility: visually hidden (used for accessible headings) */
+.sr-only {
+  position: absolute !important;
+  height: 1px; width: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+  border: 0;
+  padding: 0;
+  margin: -1px;
+}
+
+/* Root container */
+.ct-about-root {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--ct-dark);
+  background: var(--ct-bg);
+  max-width: 920px;
+  margin: 24px auto;
+  padding: 36px 20px;
+  box-sizing: border-box;
+}
+
+/* Hero */
+.ct-about-hero {
+  text-align: center;
+  margin-bottom: 18px;
+}
+.ct-about-title {
+  font-size: 2.2rem;
+  line-height: 1.05;
+  margin: 4px 0 6px;
+  font-weight: 700;
+}
+.ct-accent {
+  color: var(--ct-accent);
+}
+.ct-about-tagline {
+  color: var(--ct-muted);
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+/* Section headings (visually subtle, accessible) */
+.ct-section-heading {
+  font-size: 1.25rem;
+  color: var(--ct-dark);
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+/* Story */
+.ct-about-story {
+  margin: 28px 0;
+  text-align: center;
+}
+.ct-story-text {
+  max-width: 780px;
+  margin: 0 auto;
+  color: var(--ct-muted);
+  line-height: 1.6;
+}
+
+/* Impact metrics - responsive grid */
+.ct-about-impact {
+  margin: 28px 0;
+}
+.ct-impact-grid {
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+.ct-impact-item {
+  flex: 1 1 28%;
+  min-width: 160px;
+  background: rgba(0,0,0,0.03);
+  border-radius: var(--ct-radius);
+  padding: 18px 12px;
+  box-sizing: border-box;
+  text-align: center;
+}
+.ct-impact-number {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--ct-accent);
+  margin-bottom: 6px;
+}
+.ct-impact-label {
+  color: var(--ct-muted);
+  font-size: 0.95rem;
+}
+
+/* Features grid */
+.ct-about-features {
+  margin: 28px 0;
+}
+.ct-features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.ct-feature {
+  padding: 18px 14px;
+  border-radius: var(--ct-radius);
+  background: #f9fbff;
+  text-align: center;
+  min-height: 150px;
+  box-sizing: border-box;
+}
+.ct-feature-icon {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+.ct-feature-title {
+  font-size: 1.05rem;
+  color: var(--ct-accent);
+  margin: 6px 0;
+}
+.ct-feature-desc {
+  color: var(--ct-muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+/* CTA / Button */
+.ct-about-cta {
+  margin-top: 28px;
+  text-align: center;
+}
+.ct-btn-back {
+  background: var(--ct-accent);
+  color: #fff;
+  border: none;
+  padding: 12px 22px;
+  font-size: 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
+  box-shadow: 0 4px 10px rgba(3, 63, 146, 0.08);
+}
+.ct-btn-back:hover,
+.ct-btn-back:focus {
+  transform: translateY(-2px);
+  background: #0056b3;
+  outline: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 860px) {
+  .ct-about-root { padding: 28px 16px; }
+
+  .ct-features-grid { grid-template-columns: repeat(2, 1fr); }
+  .ct-impact-item { flex: 1 1 45%; margin-bottom: 10px; }
+}
+
+@media (max-width: 520px) {
+  .ct-about-title { font-size: 1.6rem; }
+  .ct-features-grid { grid-template-columns: 1fr; }
+  .ct-impact-grid { gap: 10px; }
+  .ct-impact-item { flex-basis: 100%; }
+  .ct-about-root { padding: 18px 14px; }
+  .ct-feature { min-height: 120px; }
+  .ct-about-tagline { font-size: 0.98rem; }
+}
