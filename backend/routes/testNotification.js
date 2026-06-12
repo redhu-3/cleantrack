@@ -1,18 +1,28 @@
 const express = require("express");
 const router = express.Router();
+const Notification = require("../models/Notification");
+const authMiddleware = require("../middleware/authMiddleware");
 const { sendNotification } = require("../utils/socket");
 
-router.post("/notify", (req, res) => {
+router.post("/", authMiddleware(["admin", "user"]), async (req, res) => {
   try {
-    const { userId, message } = req.body;
-    sendNotification(userId, {
-      title: "Test Notification",
-      message,
+    const notification = await Notification.create({
+      recipient: req.user.id,
+      sender: req.user.id,
+      message: "🔥 Real-time test notification",
     });
-    res.json({ success: true, message: "Notification sent (check frontend console)" });
-  } catch (error) {
-    console.error("❌ Error sending notification:", error);
-    res.status(500).json({ error: "Server error" });
+
+    // ✅ THIS WAS MISSING IN YOUR PROJECT
+    sendNotification(req.user.id, {
+      _id: notification._id,
+      message: notification.message,
+      createdAt: notification.createdAt,
+    });
+
+    res.json({ success: true });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Failed" });
   }
 });
 

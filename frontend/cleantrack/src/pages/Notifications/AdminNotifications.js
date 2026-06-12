@@ -29,7 +29,7 @@ const AdminNotifications = () => {
     try {
       await axios.put(`http://localhost:5000/api/notifications/${id}/read`);
       setNotifications((prev) =>
-        prev.map((n) => (n._id === id ? { ...n, read: true } : n))
+        prev.map((n) => (n._id === id ? { ...n, isRead: true } : n))
       );
     } catch (err) {
       console.error("Error marking as read:", err);

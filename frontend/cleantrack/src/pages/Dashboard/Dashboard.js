@@ -64,15 +64,19 @@ function Dashboard({ onLogout }) {
 
     if (storedTheme === "dark") setDarkMode(true);
 
-    if (storedNotifs) {
-      try {
-        const parsed = JSON.parse(storedNotifs);
-        setNotifications(parsed);
-        setUnreadCount(0);
-      } catch {
-        localStorage.removeItem("notifications");
-      }
-    }
+   if (storedNotifs) {
+  try {
+    const parsed = JSON.parse(storedNotifs);
+    setNotifications(parsed);
+
+    // ✅ calculate unread properly
+    const unread = parsed.filter(n => !n.isRead).length;
+    setUnreadCount(unread);
+  } catch {
+    localStorage.removeItem("notifications");
+  }
+}
+
 
     if (storedUser) {
       try {
@@ -121,14 +125,17 @@ function Dashboard({ onLogout }) {
     });
 
     socket.on("notification", (data) => {
-      console.log("New notification:", data);
-      setNotifications((prev) => {
-        const updated = [data, ...prev];
-        localStorage.setItem("notifications", JSON.stringify(updated));
-        return updated;
-      });
-      setUnreadCount((prev) => prev + 1);
-    });
+  const newNotification = { ...data, isRead: false };
+
+  setNotifications((prev) => {
+    const updated = [newNotification, ...prev];
+    localStorage.setItem("notifications", JSON.stringify(updated));
+    return updated;
+  });
+
+  setUnreadCount((prev) => prev + 1);
+});
+
 
     return () => {
       socket.off("connect");
@@ -139,10 +146,20 @@ function Dashboard({ onLogout }) {
 
   // Reset unread count when notifications page is opened
   const handleBellClick = () => {
-    setShowDropdown(false);
-    setActivePage("notifications");
-    setUnreadCount(0);
-  };
+  setShowDropdown(false);
+  setActivePage("notifications");
+
+  // ✅ mark all as read
+  const updated = notifications.map(n => ({
+    ...n,
+    isRead: true,
+  }));
+
+  setNotifications(updated);
+  localStorage.setItem("notifications", JSON.stringify(updated));
+  setUnreadCount(0);
+};
+
 
   const handleLogout = () => {
     localStorage.removeItem("authUser");
