@@ -1,0 +1,191 @@
+
+.table-wrapper {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+  overflow-x: auto;
+  transition: all 0.4s var(--ease);
+}
+
+.issues-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.issues-table th {
+  padding: 1rem;
+  color: var(--text-muted);
+  border-bottom: 2px solid var(--border);
+  font-weight: 600;
+  text-align: center;
+}
+
+.issues-table td {
+  padding: 1rem;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  text-align: center;
+}
+
+.issues-table tbody tr:hover {
+  background: var(--surface-2);
+}
+
+.issues-table img {
+  width: 55px;
+  height: 55px;
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.issues-table select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.9rem;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s var(--ease);
+}
+
+.issues-table select:hover {
+  border-color: var(--c1);
+}
+
+.issues-table button {
+  background: linear-gradient(90deg, var(--c1), var(--c2));
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s var(--ease);
+  box-shadow: 0 4px 12px var(--glow);
+}
+
+.issues-table button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px var(--glow);
+}
+
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 32px;
+  border-radius: var(--radius);
+  width: 90%;
+  max-width: 600px;
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.2);
+  animation: slideIn 0.4s var(--ease);
+}
+
+.modal-content h3 {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.modal-content p {
+  color: var(--text-muted);
+  margin: 8px 0;
+  font-size: 0.95rem;
+}
+
+.modal-content p strong {
+  color: var(--text);
+}
+
+.modal-content button {
+  margin-top: 24px;
+  background: var(--surface-2);
+  color: #ef4444;
+  font-weight: 600;
+  padding: 10px 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s var(--ease);
+  width: 100%;
+}
+
+.modal-content button:hover {
+  background: #ef4444;
+  color: white;
+  border-color: #ef4444;
+}
+
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+@media (max-width: 1200px) {
+  .issues-table th,
+  .issues-table td {
+    font-size: 13px;
+    padding: 10px;
+  }
+}
+
+@media (max-width: 992px) {
+  .admin-dashboard {
+    padding: 15px;
+  }
+
+  .issues-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .issues-table th,
+  .issues-table td {
+    font-size: 12px;
+  }
+
+  .issues-table img {
+    width: 45px;
+    height: 45px;
+  }
+
+  .modal-content {
+    padding: 20px;
+    width: 95%;
+  }
+}

@@ -1,0 +1,127 @@
+.notifications-page {
+  max-width: 800px;
+  margin: 0;
+  animation: fadeIn 0.6s var(--ease);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.notifications-page .page-title {
+  display: none; /* Handled by welcome-section in Layout */
+}
+
+.no-notifications {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 4rem 2rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  box-shadow: 0 8px 32px var(--glow);
+  position: relative;
+  overflow: hidden;
+}
+
+.notifications-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0;
+  margin: 0;
+}
+
+.notification-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.5rem;
+  box-shadow: 0 8px 24px var(--glow);
+  transition: all 0.4s var(--ease);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.notification-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: linear-gradient(135deg, var(--c1) 0%, var(--c3) 100%);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.3s var(--ease);
+}
+
+.notification-item:hover::before {
+  transform: scaleY(1);
+}
+
+.notification-item:hover {
+  transform: translateX(6px);
+  box-shadow: 0 12px 32px var(--glow);
+}
+
+.notification-item.unread {
+  border-left: 2px solid var(--pending);
+}
+
+.notification-item.read {
+  opacity: 0.7;
+}
+
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  gap: 1rem;
+}
+
+.notification-header strong {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.notification-header strong::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--c1);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--glow);
+}
+
+.notification-item .time {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  padding: 4px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.notification-item p {
+  color: var(--text-muted);
+  line-height: 1.5;
+  font-size: 0.92rem;
+  margin: 0;
+}
+
+.notification-item:hover p {
+  color: var(--text);
+}

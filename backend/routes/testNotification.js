@@ -12,7 +12,7 @@ router.post("/", authMiddleware(["admin", "user"]), async (req, res) => {
       message: "🔥 Real-time test notification",
     });
 
-    // ✅ THIS WAS MISSING IN YOUR PROJECT
+    
     sendNotification(req.user.id, {
       _id: notification._id,
       message: notification.message,

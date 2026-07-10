@@ -1,0 +1,318 @@
+import React, { useEffect, useState } from "react";
+import { getMyComplaints } from "../../api/complaint";
+import { FaDownload } from "react-icons/fa";
+import jsPDF from "jspdf";
+import "jspdf-autotable";
+import {
+  PieChart,
+  Pie,
+  Cell,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+} from "recharts";
+import { getSocket } from "../../utils/socket";
+import "./MyIssues.css";
+
+const MyIssues = () => {
+  const [complaints, setComplaints] = useState([]);
+  const [addresses, setAddresses] = useState({});
+  const [loading, setLoading] = useState(true);
+
+  
+  useEffect(() => {
+    const socket = getSocket();
+    if (!socket) return;
+
+    socket.on("supportUpdated", (data) => {
+      const { complaintId, supportCount } = data;
+      setComplaints((prev) =>
+        prev.map((c) => (c._id === complaintId ? { ...c, supportCount } : c))
+      );
+    });
+
+    return () => {
+      socket.off("supportUpdated");
+    };
+  }, []);
+
+  useEffect(() => {
+    const fetchComplaints = async () => {
+      try {
+        const data = await getMyComplaints();
+        setComplaints(data);
+
+        
+        data.forEach((complaint) => {
+          if (complaint.location?.lat && complaint.location?.lng) {
+            fetchAddress(
+              complaint._id,
+              complaint.location.lat,
+              complaint.location.lng
+            );
+          }
+        });
+      } catch (err) {
+        console.error("❌ Error fetching complaints:", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchComplaints();
+  }, []);
+
+  
+  const fetchAddress = async (id, lat, lng) => {
+    try {
+      const res = await fetch(
+        `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`
+      );
+      const data = await res.json();
+      setAddresses((prev) => ({
+        ...prev,
+        [id]: data.display_name || "Address not found",
+      }));
+    } catch (err) {
+      console.error("❌ Error fetching address:", err);
+      setAddresses((prev) => ({ ...prev, [id]: "Error fetching address" }));
+    }
+  };
+
+  
+  const getStatusData = () => {
+    const counts = { Pending: 0, Resolved: 0, "In Progress": 0 };
+    complaints.forEach((c) => {
+      if (c.status === "Pending") counts.Pending++;
+      else if (c.status === "Resolved") counts.Resolved++;
+      else if (c.status === "In Progress") counts["In Progress"]++;
+    });
+
+    return [
+      { name: "Pending", value: counts.Pending },
+      { name: "Resolved", value: counts.Resolved },
+      { name: "In Progress", value: counts["In Progress"] },
+    ];
+  };
+
+  const COLORS = ["var(--pending)", "var(--resolved)", "var(--progress)"];
+
+  
+  const downloadPDF = (complaint) => {
+    const doc = new jsPDF("p", "mm", "a4");
+    const pageWidth = doc.internal.pageSize.getWidth();
+    const pageHeight = doc.internal.pageSize.getHeight();
+    const margin = 15;
+    let y = margin;
+
+    doc.setFontSize(18);
+    doc.setTextColor(0, 102, 204);
+    doc.text("Complaint Report", pageWidth / 2, y, { align: "center" });
+    y += 15;
+
+    doc.setFontSize(12);
+    doc.setTextColor(0, 0, 0);
+    doc.text(`Complaint ID: ${complaint._id}`, margin, y);
+    y += 8;
+    doc.text(
+      `Date: ${new Date(complaint.createdAt).toLocaleDateString()}`,
+      margin,
+      y
+    );
+    y += 8;
+    doc.text(`Title: ${complaint.title}`, margin, y);
+    y += 8;
+    doc.text(`Category: ${complaint.category}`, margin, y);
+    y += 8;
+    doc.text(`Status: ${complaint.status}`, margin, y);
+    y += 8;
+    doc.text(`Priority: ${complaint.priority || "Not specified"}`, margin, y);
+    y += 8;
+
+    const locationText =
+      addresses[complaint._id] ||
+      (complaint.location
+        ? `${complaint.location.lat}, ${complaint.location.lng}`
+        : "Location not available");
+
+    const locLines = doc.splitTextToSize(locationText, pageWidth - margin * 2);
+    doc.text("Address:", margin, y);
+    y += 6;
+    doc.text(locLines, margin, y);
+    y += locLines.length * 6 + 8;
+
+    doc.setFontSize(14);
+    doc.text("Description:", margin, y);
+    y += 8;
+    doc.setFontSize(12);
+
+    const descLines = doc.splitTextToSize(
+      complaint.description || "No description provided.",
+      pageWidth - margin * 2
+    );
+
+    descLines.forEach((line) => {
+      if (y + 10 > pageHeight - margin) {
+        doc.addPage();
+        y = margin;
+      }
+      doc.text(line, margin, y);
+      y += 7;
+    });
+
+    y += 10;
+
+    
+    if (complaint.imageUrl) {
+      const img = new Image();
+      img.crossOrigin = "Anonymous";
+      img.src = complaint.imageUrl;
+      img.onload = () => {
+        const imgWidth = pageWidth - margin * 2;
+        const imgHeight = 80;
+
+        if (y + imgHeight > pageHeight - margin) {
+          doc.addPage();
+          y = margin;
+        }
+
+        doc.setFontSize(14);
+        doc.text("Attached Image:", margin, y);
+        y += 8;
+        doc.addImage(img, "JPEG", margin, y, imgWidth, imgHeight);
+
+        doc.setFontSize(10);
+        doc.text(
+          "Generated by CleanTrack System",
+          pageWidth / 2,
+          pageHeight - 10,
+          { align: "center" }
+        );
+
+        doc.save(`${complaint.title || "Complaint"}.pdf`);
+      };
+    } else {
+      doc.text("(No image attached)", margin, y);
+      doc.save(`${complaint.title || "Complaint"}.pdf`);
+    }
+  };
+
+  if (loading) return <p className="loading-text">Loading your issues...</p>;
+  if (!complaints.length)
+    return <p className="no-issues">No issues found for your account.</p>;
+
+  const statusData = getStatusData();
+
+  return (
+    <div className="my-issues-page">
+      <h2>My Reported Issues</h2>
+
+      {}
+      <div className="chart-container">
+        <h3>Issue Status Overview</h3>
+        <ResponsiveContainer width="100%" height={300}>
+          <PieChart>
+            <Pie
+              data={statusData}
+              cx="50%"
+              cy="50%"
+              labelLine={false}
+              label={({ name, percent }) =>
+                `${name} ${(percent * 100).toFixed(0)}%`
+              }
+              outerRadius={100}
+              fill="#8884d8"
+              dataKey="value"
+            >
+              {statusData.map((entry, index) => (
+                <Cell
+                  key={`cell-${index}`}
+                  fill={COLORS[index % COLORS.length]}
+                />
+              ))}
+            </Pie>
+            <Tooltip />
+            <Legend />
+          </PieChart>
+        </ResponsiveContainer>
+      </div>
+
+      {}
+      <div className="issues-grid">
+  {complaints.map((complaint) => (
+    <div className="issue-card" key={complaint._id}>
+      {}
+      {complaint.imageUrl ? (
+        <img
+          src={complaint.imageUrl}
+          alt="Complaint"
+          className="issue-card-image"
+        />
+      ) : (
+        <div className="no-image-placeholder">No Image Available</div>
+      )}
+
+      {}
+      <div className="issue-card-content">
+        <div className="issue-card-header">
+          <h3 className="issue-card-title">{complaint.title}</h3>
+          <span
+            className={`issue-card-status ${
+              complaint.status === "Pending"
+                ? "status-pending"
+                : complaint.status === "Resolved"
+                ? "status-resolved"
+                : "status-in-progress"
+            }`}
+          >
+            {complaint.status}
+          </span>
+        </div>
+
+        <p className="issue-card-description">
+          {complaint.description || "No description provided."}
+        </p>
+
+        <div className="issue-card-meta">
+          <div className="issue-card-meta-item">
+            <i className="issue-card-meta-icon fa-solid fa-location-dot"></i>
+            <span className="issue-card-meta-text">
+              {addresses[complaint._id] ||
+                (complaint.location
+                  ? "Fetching address..."
+                  : "Not specified")}
+            </span>
+          </div>
+          <div className="issue-card-meta-item">
+            <i className="issue-card-meta-icon fa-regular fa-calendar"></i>
+            <span className="issue-card-meta-text">
+              {new Date(complaint.createdAt).toLocaleDateString()}
+            </span>
+          </div>
+          <div className="issue-card-meta-item">
+            <span className="issue-card-meta-icon">👥</span>
+            <span className="issue-card-meta-text">
+              Supporters: {complaint.supportCount || 0}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {}
+      <div className="issue-card-footer">
+        <button
+          className="download-btn"
+          onClick={() => downloadPDF(complaint)}
+        >
+          <FaDownload /> Download PDF
+        </button>
+      </div>
+    </div>
+  ))}
+</div>
+
+    </div>
+  );
+};
+
+export default MyIssues;

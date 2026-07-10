@@ -1,4 +1,4 @@
-// backend/controllers/autoComplaintController.js
+
 const OpenAI = require("openai");
 const dotenv = require("dotenv");
 dotenv.config();
@@ -37,7 +37,7 @@ const generateComplaint = async (req, res) => {
       max_tokens: 500,
     });
 
-    // ✅ Safely extract generated content
+    
     const aiResponse =
       completion?.choices?.[0]?.message?.content ||
       completion?.choices?.[0]?.text ||

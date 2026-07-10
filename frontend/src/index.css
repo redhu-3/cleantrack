@@ -1,0 +1,47 @@
+:root {
+  --radius: 18px;
+  --radius-sm: 12px;
+  --font: "Manrope", sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Deep Ocean Theme Colors (Light Mode Default) */
+  --bg: #eef2f7;
+  --surface: #ffffff;
+  --surface-2: #f4f7fa;
+  --text: #0d1f30;
+  --text-muted: #59728a;
+  --border: #dde5ee;
+  --c1: #0e7490;
+  --c2: #1d4ed8;
+  --c3: #1e3a8a;
+  --glow: rgba(14, 116, 144, 0.15);
+  --pending: #d97706;
+  --progress: #0e7490;
+  --resolved: #0d9488;
+}
+
+/* Deep Ocean Theme Colors (Dark Mode Overrides) */
+[data-mode="dark"] {
+  --bg: #0a0f14;
+  --surface: #131c24;
+  --surface-2: #182430;
+  --text: #edf3f6;
+  --text-muted: #7d92a0;
+  --border: #223040;
+  --glow: rgba(14, 116, 144, 0.28);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.4s var(--ease), color 0.4s var(--ease);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}

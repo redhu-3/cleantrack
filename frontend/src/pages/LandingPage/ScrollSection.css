@@ -1,0 +1,284 @@
+.scroll-section {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; 
+  min-height: 100vh;
+  padding: 80px 60px;
+  overflow: hidden;
+}
+
+
+.wave-bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.wave-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  
+  clip-path: polygon(0 0, 80% 0, 60% 100%, 0 100%);
+  animation: waveFloat 6s ease-in-out infinite;
+}
+
+@keyframes waveFloat {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+
+.drone-container {
+  position: absolute;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+.drone-img {
+  width: 300px;
+  animation: floatDrone 6s ease-in-out infinite;
+}
+
+@keyframes floatDrone {
+  0% { transform: translateY(-50%) translateX(0); }
+  50% { transform: translateY(-55%) translateX(-10px); }
+  100% { transform: translateY(-50%) translateX(0); }
+}
+
+
+.scroll-content {
+  position: relative;
+  z-index: 3;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 40px;
+  border-radius: 16px;
+  max-width: 700px;
+  width: 100%;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+
+.section-subtitle {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  color: #f4b400;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: #333;
+}
+
+.section-desc {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+
+.scroll-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+
+.scroll-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.scroll-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.scroll-card img {
+  width: 70px;
+  height: 70px;
+  margin-bottom: 12px;
+  object-fit: contain;
+}
+
+.scroll-card h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0056b3;
+  margin-bottom: 8px;
+}
+
+.scroll-card p {
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.5;
+}
+
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s ease forwards;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+@media (max-width: 1024px) {
+  .scroll-section {
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 30px;
+  }
+
+  .wave-bg {
+    position: absolute;
+    width: 100%;
+    height: 40%;
+    clip-path: none;
+    opacity: 0.2;
+  }
+
+  .drone-container {
+    position: relative;
+    right: 0;
+    top: auto;
+    transform: none;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .drone-img {
+    width: 220px;
+  }
+
+  .scroll-content {
+    max-width: 90%;
+    padding: 30px;
+  }
+
+  .scroll-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .scroll-section {
+    padding: 40px 20px;
+    text-align: center;
+  }
+
+  .wave-bg {
+    display: none; 
+  }
+
+  .drone-container {
+    margin-bottom: 20px;
+  }
+
+  .drone-img {
+    width: 180px;
+  }
+
+  .scroll-content {
+    max-width: 100%;
+    padding: 25px;
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+  }
+
+  .section-desc {
+    font-size: 0.95rem;
+  }
+
+  .scroll-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .scroll-card {
+    padding: 18px;
+  }
+
+  .scroll-card img {
+    width: 60px;
+    height: 60px;
+  }
+
+  .scroll-card h2 {
+    font-size: 1rem;
+  }
+
+  .scroll-card p {
+    font-size: 0.9rem;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .scroll-section {
+    padding: 30px 15px;
+  }
+
+  .drone-img {
+    width: 150px;
+  }
+
+  .scroll-content {
+    padding: 20px;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .section-desc {
+    font-size: 0.9rem;
+  }
+
+  .scroll-card {
+    padding: 16px;
+  }
+
+  .scroll-card img {
+    width: 50px;
+    height: 50px;
+  }
+
+  .scroll-card h2 {
+    font-size: 0.95rem;
+  }
+
+  .scroll-card p {
+    font-size: 0.85rem;
+  }
+}

@@ -1,0 +1,112 @@
+.demo-stepper-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.progressbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.progress-step {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e5e7eb;
+  color: #111;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 600;
+  transition: 0.4s ease;
+}
+
+.circle.active {
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
+  color: white;
+}
+
+.line {
+  width: 80px;
+  height: 4px;
+  background: #e5e7eb;
+  margin: 0 10px;
+  transition: 0.4s ease;
+}
+
+.line.filled {
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
+}
+
+.step-content {
+  text-align: center;
+  max-width: 500px;
+}
+
+.step-content h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.step-content p {
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.step-content img {
+  width: 220px;
+  height: auto;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.btn-next,
+.btn-submit {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
+  color: white;
+  transition: 0.3s ease;
+}
+
+.btn-next:hover,
+.btn-submit:hover {
+  opacity: 0.9;
+}
+.btn-group {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.btn-prev {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  background: #e0e0e0; 
+  color: #333;
+  transition: transform 0.2s ease-in-out, background 0.3s ease-in-out;
+}
+
+.btn-prev:hover {
+  background: #bdbdbd;
+  transform: scale(1.05);
+}
+
