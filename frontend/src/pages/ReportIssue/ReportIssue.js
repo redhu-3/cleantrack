@@ -113,7 +113,7 @@ function ReportIssue({ onCancel }) {
         setAiErrorMsg("AI confidence is too low to auto-fill. Please complete manually.");
       }
     } catch (error) {
-      console.error("AI Analysis Error:", error);
+      console.error("AI Analysis Error Details:", error.response?.data || error.message);
       setAiAnalysisStatus("error");
       setAiErrorMsg("AI couldn't identify the issue confidently. Please complete the form manually.");
     }

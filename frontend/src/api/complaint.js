@@ -39,8 +39,6 @@ export const supportComplaint = async (id) => {
 };
 
 export const analyzeComplaintImage = async (formData) => {
-  const res = await axiosInstance.post("/ai/analyze-image", formData, {
-    headers: { "Content-Type": "multipart/form-data" },
-  });
+  const res = await axiosInstance.post("/ai/analyze-image", formData);
   return res.data;
 };
